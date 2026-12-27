@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172554">
+  <title>Wira Mart ERP</title>
+  <link rel="icon" type="image/webp" href="/wira_logo.webp">
+  <link rel="apple-touch-icon" href="/wira_logo.webp">
+  <link rel="stylesheet" href="/style.css?v=17">
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">
+          <img src="/wira_logo.webp" alt="Logo Wira Mart" class="brand-logo">
+        </div>
+        <div>
+          <span class="erp-badge">ERP &amp; POS</span>
+          <h1>Wira Mart</h1>
+        </div>
+      </div>
+      <p class="login-subtitle">Sistem manajemen operasional depot air galon dan minimarket.</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" name="username" autocomplete="username" required value="admin" placeholder="Masukkan username">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="input-with-action">
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Masukkan password">
+            <button type="button" id="togglePasswordBtn" class="input-action-btn" aria-label="Tampilkan password" title="Tampilkan password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="loginError" class="form-alert hidden" role="alert"></div>
+        <button id="loginSubmitBtn" type="submit" class="btn btn-primary btn-full btn-lg">
+          <span>Masuk ke Aplikasi</span>
+        </button>
+      </form>
+      <p class="login-footnote">Login pertama menggunakan kredensial pada file <code>.env</code>.</p>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi utama">
+      <div class="side-brand">
+        <div class="brand-mark small">
+          <img src="/wira_logo.webp" alt="Logo Wira Mart" class="brand-logo">
+        </div>
+        <div class="side-brand-text">
+          <strong>Wira Mart</strong>
+          <small>ERP Retail &amp; POS</small>
+        </div>
+      </div>
+
+      <nav id="nav" class="side-nav"></nav>
+
+      <div class="side-bottom">
+        <div class="store-chip">
+          <span class="store-chip-dot" aria-hidden="true"></span>
+          <span class="store-chip-text">1 Toko · 1 Gudang</span>
+        </div>
+        <button id="logoutBtn" type="button" class="nav-item nav-logout">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          </span>
+          <span class="nav-label">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" type="button" class="btn-icon" aria-label="Buka atau tutup sidebar" title="Tutup / buka menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <button type="button" id="topbarLogoBtn" class="topbar-mobile-logo" aria-label="Beranda Wira Mart" title="Dashboard">
+            <img src="/wira_logo.webp" alt="Logo Wira Mart" class="brand-logo">
+          </button>
+          <div class="topbar-title-group">
+            <span id="pageTitle" class="topbar-title">Dashboard</span>
+            <span class="topbar-sub">Wira Mart · Operasional Toko</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="systemStatus" class="status-pill is-online" title="Status koneksi server">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Sistem Aktif</span>
+          </div>
+
+          <div id="currentDate" class="date-chip" title="Tanggal hari ini"></div>
+
+          <div class="user-menu-wrap">
+            <button id="userMenuBtn" type="button" class="user-menu-btn" aria-haspopup="true" aria-expanded="false">
+              <span id="userAvatar" class="user-avatar">A</span>
+              <span class="user-meta">
+                <strong id="userName">Admin</strong>
+                <small id="userRole">admin</small>
+              </span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="userDropdown" class="user-dropdown" role="menu" aria-hidden="true">
+              <div class="user-dropdown-head">
+                <strong id="dropUserName">Administrator</strong>
+                <small id="dropUserMeta">@admin · admin</small>
+              </div>
+              <div class="user-dropdown-divider"></div>
+              <button id="dropLogoutBtn" type="button" class="user-dropdown-item danger" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                <span>Keluar dari Sesi</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div id="pageLoadingBar" class="page-loading-bar" aria-hidden="true"></div>
+      <div id="pageViewport" class="page-viewport">
+        <main id="page" class="page"></main>
+      </div>
+    </div>
+
+    <div id="mobileBottomRoot" class="mobile-bottom-root">
+      <div id="mobileMenuBackdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+      <div id="mobileMenuDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu lainnya" aria-hidden="true">
+        <div class="mobile-drawer-handle" aria-hidden="true"></div>
+        <div class="mobile-drawer-head">
+          <div>
+            <strong>Menu Lainnya</strong>
+            <small id="mobileDrawerActiveLabel">Wira Mart ERP</small>
+          </div>
+          <button type="button" id="mobileDrawerCloseBtn" class="btn-icon sm" aria-label="Tutup menu lainnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div id="mobileDrawerList" class="mobile-drawer-list"></div>
+      </div>
+
+      <nav id="mobileBottomBar" class="mobile-bottom-bar" aria-label="Navigasi utama mobile">
+        <div id="mobileNavTrack" class="mnav-track">
+          <div id="mobileNavIndicator" class="mnav-active-indicator" aria-hidden="true"></div>
+          <div id="mobileNavTabs" class="mnav-tabs"></div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
