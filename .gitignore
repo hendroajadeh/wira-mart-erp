@@ -6,8 +6,9 @@ node_modules/
 .env.*
 !.env.example
 
-# SQLite database & runtime data
+# SQLite database & runtime data (local + noconfig .data)
 data/
+.data/
 *.sqlite
 *.sqlite-*
 *.db

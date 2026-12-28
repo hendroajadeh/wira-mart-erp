@@ -45,5 +45,16 @@ Ini adalah fondasi aplikasi operasional yang dapat dijalankan, bukan layanan clo
 - Kas masuk/keluar bebas kategori; pengguna harus memilih kategori yang tepat. Transaksi kas masuk generik tidak otomatis merepresentasikan seluruh jenis pendapatan akuntansi.
 
 
+## Deploy online dengan noconfig.app (Zero-Config + Database)
+Aplikasi mendukung **PostgreSQL** (`DATABASE_URL`) maupun **SQLite persisten** (`.data/`) secara otomatis:
+1. Buka [noconfig.app](https://noconfig.app), login dengan GitHub, lalu **Import from GitHub** dan pilih repositori `hendroajadeh/wira-mart-erp`.
+2. Di tab **Database**, aktifkan **PostgreSQL** bawaan (akan mengisi variabel `DATABASE_URL` otomatis ke aplikasi).
+3. Di tab **Secrets**, tambahkan:
+   - `SESSION_SECRET`: string acak panjang (minimal 32 karakter)
+   - `ADMIN_NAME`: nama admin
+   - `ADMIN_USERNAME`: username admin awal
+   - `ADMIN_PASSWORD`: password admin awal
+4. Aplikasi otomatis menjalankan `npm start` (`node server.js`), listen di `0.0.0.0:$PORT`, dan membuat seluruh tabel serta akun admin awal di PostgreSQL saat pertama kali menyala. *(Jika tanpa PostgreSQL, buat folder `.data/` agar SQLite persisten otomatis memakainya.)*
+
 ## Deploy online dengan Render
 Repository ini menyertakan `render.yaml` untuk Render Blueprint. Saat membuat layanan, Render akan menyiapkan persistent disk di `/var/data`; database SQLite dan session tersimpan di disk tersebut. Tetapkan `ADMIN_PASSWORD` sebagai secret saat diminta. Jangan mengunggah file `.env` atau membagikan password. Persistent disk memerlukan paket berbayar Render; jangan deploy database SQLite pada filesystem sementara/free instance untuk data usaha penting.
