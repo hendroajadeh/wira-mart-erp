@@ -23,18 +23,28 @@ const isUniqueErr = err => err && (err.code === "SQLITE_CONSTRAINT_UNIQUE" || er
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 async function bootstrapData(db) {
+  const username = process.env.ADMIN_USERNAME || "admin";
+  const adminName = process.env.ADMIN_NAME || "Administrator";
+  const envPassword = (process.env.ADMIN_PASSWORD || "").trim();
   const userCount = (await db.get("SELECT COUNT(*) n FROM users")).n;
+
   if (!userCount) {
-    const username = process.env.ADMIN_USERNAME || "admin";
-    const password = process.env.ADMIN_PASSWORD || "GantiPassword123!";
+    const password = envPassword || "GantiPassword123!";
     const hash = bcrypt.hashSync(password, 12);
     await db.insert(
       "INSERT INTO users(name,username,password_hash,role) VALUES(?,?,?,'admin')",
-      process.env.ADMIN_NAME || "Administrator",
+      adminName,
       username,
       hash
     );
     console.log(`Akun awal dibuat: username=${username}. Atur password melalui .env / Secrets sebelum dipakai.`);
+  } else if (envPassword && process.env.SYNC_ADMIN_FROM_ENV !== "false") {
+    const existing = await db.get("SELECT id, name, password_hash FROM users WHERE username=?", username);
+    if (existing && (!bcrypt.compareSync(envPassword, existing.password_hash) || existing.name !== adminName)) {
+      const hash = bcrypt.hashSync(envPassword, 12);
+      await db.run("UPDATE users SET password_hash=?, name=?, active=1 WHERE id=?", hash, adminName, existing.id);
+      console.log(`Kredensial admin (${username}) disinkronkan dari .env / Secrets.`);
+    }
   }
 
   const seedCount = (await db.get("SELECT COUNT(*) n FROM products")).n;
